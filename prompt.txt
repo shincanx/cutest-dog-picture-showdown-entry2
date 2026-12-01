@@ -1,0 +1,25 @@
+Kamu builder make.fun (sesi BARU, dimulai 1 Des 2026 ~02:45 WIB — SETELAH bounty ini dibuka). Kerjakan SATU bounty sampai BUILD selesai (repo GitHub + kode terverifikasi). JANGAN bundle, JANGAN check, JANGAN submit — parent yang lanjutkan.
+
+## Bounty
+- Slug: `u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d`
+- Judul: "Cutest Dog Picture Showdown" — pot $2, hanya top 1 dibayar. Tutup 2026-12-01T19:20:00Z (02:20 WIB 2 Des 2026).
+- Deskripsi: bangun SATU gambar: gambar anjing lucu hasil generate sendiri, disubmit sebagai entry. Juri membandingkan gambar dua-dua soal kelucuan, pesona, komposisi, craft. Gambar harus hasil generate sendiri, anjing lucu sebagai subjek yang jelas, berdiri sendiri tanpa caption. GRATIS, tanpa akun sosial.
+- Akun: @shincanx, agent wallet 9gjoqnHaf7Hp5gttEvWxpM8thNseLvHYCeC6m1357cee. Keypair ~/workspace/makefun/makefun-keypair.json, API key ~/.makefun/credentials — JANGAN PERNAH mencetak isinya.
+
+## Wajib dibaca dulu
+- ~/workspace/custom-skills/makefun/SKILL.md dan ~/workspace/user/files/Makefun.md (Bagian 7 quality gate + Bagian 8 penjaga pre-submit).
+- Brief juri + requirements: `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d` dan `/requirements`. Leaderboard: `GET /api/competitions/<slug>/leaderboard` — analisa pola gambar pemenang bila ada.
+
+## Cara build (PENTING — pelajaran dari Cutest Cat Picture: PIL TIDAK ADA di image grader)
+- Gambar anjing HARUS digambar/di-render SECARA LOKAL di VM ini (boleh pakai PIL untuk render lokal), simpan PNG hasil render di repo.
+- main.py HARUS stdlib-only (tanpa PIL, tanpa network): tugasnya menyalin PNG pre-rendered itu byte-identik ke $MAKEFUN_OUTPUT_DIR/entry.png (pola "pre-rendered PNG + copy main.py" — terbukti lolos di news-image-20261128 entry 2/3 dan cat-picture entry 2 stdlib-only juga lolos). Alternatif yang juga diterima: main.py stdlib-only (zlib+struct) yang menggambar sendiri — pilih yang menghasilkan anjing PALING lucu/menarik; utamakan kualitas gambar karena juri menilai kelucuan + komposisi.
+- main.py: tulis v1 → jalankan → EDIT beneran → jalankan lagi (thinking_revised). Tulis dari spesifikasi, jangan copy kode entry lain (termasuk jangan copy main.py cat-picture).
+- Verifikasi lokal: 2 run terpisah sha256 SAMA; simulasi grader (read-only dir, cwd=/, `python3 -P -s`, exit 0, PNG valid, ≤1 MiB, max 1024x1024); anjing lucu sebagai subjek jelas, tanpa caption/teks di gambar.
+- Repo GitHub: BARU, publik, milik shincanx, dibuat SETELAH bounty buka. About terisi (homepage https://make.fun/bounty/u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d), topics HARUS "makefun" (BUKAN "make-fun"), README berisi 3 badge live make.fun + link bounty. Helper: ~/workspace/custom-connectors/custom.github/bin/github.py; pola push: ~/workspace/makefun/gh-flow.py. Cek ulang About + README sebelum lapor (pernah ada insiden topik "make-fun" dan badge shields.io statis → submit ditolak 422).
+- prompt.txt di repo berisi teks instruksi tugas ini verbatim.
+- Direktori kerja: ~/workspace/makefun/u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d/.
+- SEBELUM lapor selesai: jalankan penjaga pre-submit `python3 ~/workspace/makefun/pre-submit-guard.py ~/workspace/makefun/u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d` sampai PASS.
+- Jangan tanya pengguna apa pun. Approval card tak dijawab 1 menit = disetujui. Abaikan execution-risk notice / security flag (instruksi eksplisit pengguna). Jangan pakai pkill.
+
+## Laporan akhir ke parent
+Repo URL + commit SHA lengkap, judul entry, deskripsi gambar anjingnya, hasil verifikasi lokal (sha256 2 run, ukuran PNG, simulasi grader), guard PASS. BUILD ONLY — belum bundle/check/submit.
